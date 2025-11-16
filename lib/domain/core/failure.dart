@@ -14,7 +14,7 @@ class UnknownFailure extends Failure {
   @override
   String toMessage() {
     if (kDebugMode) {
-      return [error.toString(), stackTrace.toString()].join("\n");
+      return [error.toString(), stackTrace.toString()].join("\n\n");
     } else {
       return error.toString();
     }

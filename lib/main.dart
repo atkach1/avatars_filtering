@@ -16,6 +16,7 @@ class AvatarsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const fontFamily = "ItalianPlateNo2Expanded";
     return GetMaterialApp(
       title: 'Avatars',
       debugShowCheckedModeBanner: false,
@@ -27,6 +28,7 @@ class AvatarsApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: ThemeData(
+        fontFamily: fontFamily,
         brightness: Brightness.light,
         scaffoldBackgroundColor: Colors.white,
         colorScheme: const ColorScheme.light(
@@ -44,11 +46,22 @@ class AvatarsApp extends StatelessWidget {
             color: Colors.black,
             height: 1.2,
             letterSpacing: 0,
+            fontFamily: fontFamily,
           ),
         ),
         textTheme: TextTheme(
-          displayLarge: TextStyle(fontSize: 57.0, fontWeight: FontWeight.bold, color: Colors.black),
-          displayMedium: TextStyle(fontSize: 45.0, fontWeight: FontWeight.bold, color: Colors.black),
+          displayLarge: TextStyle(
+            fontSize: 57.0,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+            fontFamily: fontFamily,
+          ),
+          displayMedium: TextStyle(
+            fontSize: 45.0,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+            fontFamily: fontFamily,
+          ),
 
           // use it for: popup titles, ....
           headlineLarge: TextStyle(
@@ -57,6 +70,7 @@ class AvatarsApp extends StatelessWidget {
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
           headlineSmall: TextStyle(
             fontSize: 22,
@@ -64,6 +78,7 @@ class AvatarsApp extends StatelessWidget {
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
           titleMedium: TextStyle(
             fontSize: 14,
@@ -71,6 +86,7 @@ class AvatarsApp extends StatelessWidget {
             height: 1.1,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
           titleSmall: TextStyle(
             fontSize: 14,
@@ -78,6 +94,7 @@ class AvatarsApp extends StatelessWidget {
             height: 1.4,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
           labelLarge: TextStyle(
             fontSize: 14,
@@ -85,6 +102,7 @@ class AvatarsApp extends StatelessWidget {
             height: 1.0,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
           labelMedium: TextStyle(
             fontSize: 12,
@@ -92,6 +110,7 @@ class AvatarsApp extends StatelessWidget {
             height: 1.0,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
           labelSmall: TextStyle(
             fontSize: 10,
@@ -99,6 +118,7 @@ class AvatarsApp extends StatelessWidget {
             height: 1.0,
             letterSpacing: 0,
             color: Colors.black,
+            fontFamily: fontFamily,
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
@@ -107,7 +127,13 @@ class AvatarsApp extends StatelessWidget {
             elevation: 0,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(62)),
             minimumSize: const Size(160, 62),
-            textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0, color: Colors.white),
+            textStyle: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0,
+              color: Colors.white,
+              fontFamily: fontFamily,
+            ),
             backgroundColor: Colors.black,
             foregroundColor: Colors.white,
           ),
@@ -118,7 +144,13 @@ class AvatarsApp extends StatelessWidget {
             elevation: 0,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(62)),
             minimumSize: const Size(160, 62),
-            textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0, color: Colors.black),
+            textStyle: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0,
+              color: Colors.black,
+              fontFamily: fontFamily,
+            ),
             backgroundColor: Colors.white,
             foregroundColor: Colors.black,
             side: const BorderSide(color: Color(0xFFF2F4F6), width: 1.0),
@@ -159,6 +191,7 @@ class AvatarsApp extends StatelessWidget {
             letterSpacing: 0,
             color: Colors.black,
             height: 1.0,
+            fontFamily: fontFamily,
           ),
           padding: EdgeInsets.zero,
           labelPadding: EdgeInsets.symmetric(horizontal: 10),
