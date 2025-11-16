@@ -1,0 +1,11 @@
+import 'avatars_query_age_filter.dart';
+import 'avatars_query_genders_filter.dart';
+import 'avatars_query_pose_filter.dart';
+
+class AvatarsQueryFilters {
+  final AvatarsQueryGendersFilter genders;
+  final AvatarsQueryAgesFilter ages;
+  final AvatarsQueryPosesFilter poses;
+
+  const AvatarsQueryFilters({required this.genders, required this.ages, required this.poses});
+}
