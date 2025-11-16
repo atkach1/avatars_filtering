@@ -1,14 +1,14 @@
 import 'dart:math';
 
+import '../../../../domain/avatars/entities/gender.dart';
+import '../../../../domain/avatars/entities/pose.dart';
+import '../../../../domain/avatars/models/avatar_id.dart';
+import '../../../../domain/avatars/models/querying/avatars_query.dart';
+import '../../../../domain/avatars/models/querying/filtering/avatars_query_filters.dart';
+import '../../../../domain/avatars/models/querying/sorting/avatars_query_sort.dart';
+import '../../../../domain/avatars/models/querying/sorting/avatars_query_sort_field.dart';
+import '../../../../domain/avatars/value_objects/age_range.dart';
 import '../../dto/avatar_dto.dart';
-import '../../../models/querying/sorting/avatars_query_sort_field.dart';
-import '../../../entities/gender.dart';
-import '../../../entities/pose.dart';
-import '../../../models/avatar_id.dart';
-import '../../../models/querying/avatars_query.dart';
-import '../../../models/querying/filtering/avatars_query_filters.dart';
-import '../../../models/querying/sorting/avatars_query_sort.dart';
-import '../../../value_objects/age_range.dart';
 
 import '../avatars_data_source.dart';
 
@@ -37,16 +37,16 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     var resultAvatars = originAvatars;
 
     /// 1. Filter
-    resultAvatars = _filterAvatars(resultAvatars, query.filters);
+    resultAvatars = _filteredAvatars(resultAvatars, query.filters);
 
     /// 2. Sort
-    resultAvatars = _sortAvatars(resultAvatars, query.sort);
+    resultAvatars = _sortedAvatars(resultAvatars, query.sort);
 
     /// 3. Return result
     return resultAvatars;
   }
 
-  List<AvatarDto> _filterAvatars(List<AvatarDto> originAvatars, AvatarsQueryFilters filters) {
+  List<AvatarDto> _filteredAvatars(List<AvatarDto> originAvatars, AvatarsQueryFilters filters) {
     if (filters.isEmpty) {
       return originAvatars;
     }
@@ -82,11 +82,11 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     return true;
   }
 
-  List<AvatarDto> _sortAvatars(List<AvatarDto> originAvatars, AvatarsQuerySort sort) {
+  List<AvatarDto> _sortedAvatars(List<AvatarDto> originAvatars, AvatarsQuerySort sort) {
     switch (sort.field) {
       case AvatarsQuerySortField.name:
         final sortedAvatars = originAvatars.toList(growable: true);
-        sortedAvatars.sort((a, b) => a.name.compareTo(b.name));
+        sortedAvatars.sort((a, b) => sort.ascending ? a.name.compareTo(b.name) : b.name.compareTo(a.name));
         return sortedAvatars.toList(growable: false);
     }
   }

@@ -8,6 +8,6 @@ class SuccessResult<Success, Failure> extends Result<Success, Failure> {
 }
 
 class FailureResult<Success, Failure> extends Result<Success, Failure> {
-  final Success failure;
+  final Failure failure;
   const FailureResult(this.failure);
 }

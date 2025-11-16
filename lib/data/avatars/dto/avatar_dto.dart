@@ -1,6 +1,6 @@
-import '../../entities/gender.dart';
-import '../../entities/pose.dart';
-import '../../models/avatar_id.dart';
+import '../../../domain/avatars/entities/gender.dart';
+import '../../../domain/avatars/entities/pose.dart';
+import '../../../domain/avatars/models/avatar_id.dart';
 
 class AvatarDto {
   final AvatarId id;
