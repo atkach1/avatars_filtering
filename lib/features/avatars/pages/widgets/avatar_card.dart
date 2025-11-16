@@ -9,24 +9,16 @@ class AvatarCard extends StatelessWidget {
   final Avatar avatar;
   final EdgeInsets padding;
   final BorderRadius borderRadius;
-  final TextStyle nameStyle;
-  final TextStyle additionalStyle;
 
-  const AvatarCard({
-    super.key,
-    required this.avatar,
-    required this.padding,
-    required this.borderRadius,
-    this.nameStyle = const TextStyle(fontSize: 14, height: 1.2, fontWeight: FontWeight.w600, color: Colors.white),
-    this.additionalStyle = const TextStyle(fontSize: 10, height: 1.0, fontWeight: FontWeight.w400, color: Colors.white),
-  });
+  const AvatarCard({super.key, required this.avatar, required this.padding, required this.borderRadius});
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Card(
       elevation: 0,
       clipBehavior: Clip.antiAlias,
-
       shape: RoundedRectangleBorder(borderRadius: borderRadius),
       child: Stack(
         children: [
@@ -60,8 +52,13 @@ class AvatarCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(avatar.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: nameStyle),
-                const SizedBox(height: 4),
+                Text(
+                  avatar.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelLarge?.copyWith(color: Colors.white),
+                ),
+                const SizedBox(height: 2),
                 Row(
                   children: [
                     Text(
@@ -71,7 +68,7 @@ class AvatarCard extends StatelessWidget {
                             avatar.gender.toText(context),
                             avatar.age.toString(),
                           ),
-                      style: additionalStyle,
+                      style: textTheme.labelSmall?.copyWith(color: Colors.white),
                     ),
                   ],
                 ),

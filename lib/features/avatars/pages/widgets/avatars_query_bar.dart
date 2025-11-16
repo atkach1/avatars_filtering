@@ -18,41 +18,106 @@ class AvatarsQueryBar extends StatelessWidget {
     required this.onFiltersAgesSelection,
     required this.onFiltersPosesSelection,
     required this.onFiltersReset,
-    this.spacing = 12.0,
+    this.spacing = 8.0,
   });
 
   @override
   Widget build(BuildContext context) {
-    final areGendersEmpty = querySelection.filters.genders.selected.isEmpty;
-    final areAgesEmpty = querySelection.filters.ageCategories.selected.isEmpty;
-    final arePosesEmpty = querySelection.filters.poses.selected.isEmpty;
+    final gendersFilter = querySelection.filters.genders;
+    final ageCategoriesFilter = querySelection.filters.ageCategories;
+    final posesFilter = querySelection.filters.poses;
 
-    final areFiltersEmpty = areGendersEmpty && areAgesEmpty && arePosesEmpty;
+    final gendersCount = gendersFilter.selected.length;
+    final agesCount = ageCategoriesFilter.selected.length;
+    final posesCount = posesFilter.selected.length;
+
+    final doesAnyFilterExist = gendersCount > 0 || agesCount > 0 || posesCount > 0;
 
     return Wrap(
       spacing: spacing,
       runSpacing: spacing,
       children: [
-        if (areFiltersEmpty == false) IconButton(onPressed: onFiltersReset, icon: Icon(Icons.close)),
-        Container(
-          color: Colors.yellow,
-          child: FilterChip(
-            label: Text(S.of(context).avatarsQueryGendersFilterTitle),
-            selected: areGendersEmpty == false,
-            onSelected: (_) => onFiltersGendersSelection(),
-          ),
+        /// reset filters
+        if (doesAnyFilterExist)
+          _FilterChip(label: Icon(Icons.close_rounded, size: 16), count: 0, onTap: onFiltersReset),
+
+        /// gender
+        _FilterChip(
+          label: Text(S.of(context).avatarsQueryGendersFilterTitle),
+          count: gendersCount,
+          onTap: onFiltersGendersSelection,
         ),
-        FilterChip(
+
+        /// age
+        _FilterChip(
           label: Text(S.of(context).avatarsQueryAgeCategoriesFilterTitle),
-          selected: areAgesEmpty == false,
-          onSelected: (_) => onFiltersAgesSelection(),
+          count: agesCount,
+          onTap: onFiltersAgesSelection,
         ),
-        FilterChip(
+
+        /// pose
+        _FilterChip(
           label: Text(S.of(context).avatarsQueryPosesFilterTitle),
-          selected: arePosesEmpty == false,
-          onSelected: (_) => onFiltersPosesSelection(),
+          count: posesCount,
+          onTap: onFiltersPosesSelection,
         ),
       ],
+    );
+  }
+}
+
+class _FilterChip extends StatelessWidget {
+  final Widget label;
+  final int count;
+  final VoidCallback onTap;
+
+  const _FilterChip({required this.label, required this.count, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return FilterChip(
+      // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      // labelPadding: EdgeInsets.zero,
+      // padding: EdgeInsets.zero,
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          label,
+          if (count > 0) ...[
+            const SizedBox(width: 4),
+            _FilterBadge(count.toString()),
+            const SizedBox(width: 8),
+            Icon(Icons.keyboard_arrow_down_outlined, size: 16),
+          ],
+        ],
+      ),
+      selected: false,
+      onSelected: (_) => onTap(),
+    );
+  }
+}
+
+class _FilterBadge extends StatelessWidget {
+  final String string;
+
+  const _FilterBadge(this.string);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: 16,
+      height: 16,
+      decoration: BoxDecoration(color: theme.chipTheme.labelStyle?.color, shape: BoxShape.circle),
+      child: Center(
+        child: Text(
+          string,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.chipTheme.backgroundColor,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
     );
   }
 }

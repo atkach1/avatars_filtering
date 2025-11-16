@@ -31,8 +31,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// query row (it always exists and always available for editing)
-          Container(
-            color: Colors.purple,
+          Padding(
             padding: const EdgeInsets.symmetric(vertical: 0, horizontal: sidePadding),
             child: Obx(
               () => AvatarsQueryBar(
@@ -94,7 +93,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
                   () => controller.state.isWaitingToApplyNewQuery.value
                       ? Positioned.fill(
                           child: Container(
-                            color: Colors.white.withAlpha(127),
+                            color: Colors.white.withAlpha(128),
                             padding: EdgeInsets.only(top: loadingIndicatorTopPadding),
                             child: Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
                           ),
@@ -158,8 +157,8 @@ class AvatarsScreen extends GetView<AvatarsController> {
         child: ConstrainedBox(constraints: const BoxConstraints(maxHeight: 520), child: widget),
       ),
       isScrollControlled: true,
-      backgroundColor: Theme.of(Get.context!).scaffoldBackgroundColor,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      backgroundColor: Theme.of(Get.context!).bottomSheetTheme.modalBackgroundColor,
+      barrierColor: Theme.of(Get.context!).bottomSheetTheme.modalBarrierColor,
     );
   }
 

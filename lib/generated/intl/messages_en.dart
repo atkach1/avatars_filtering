@@ -48,7 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarsAgeCategoriesFilterSelectionTitle":
         MessageLookupByLibrary.simpleMessage("Age"),
     "avatarsEmptyStateMessage": MessageLookupByLibrary.simpleMessage(
-      "Nothing was found using these filters",
+      "Nothing was found using these filters",
     ),
     "avatarsEmptyStateResetFiltersActionTitle":
         MessageLookupByLibrary.simpleMessage("Clear filters"),

@@ -244,10 +244,10 @@ class S {
     );
   }
 
-  /// `Nothing was found using these filters`
+  /// `Nothing was found using these filters`
   String get avatarsEmptyStateMessage {
     return Intl.message(
-      'Nothing was found using these filters',
+      'Nothing was found using these filters',
       name: 'avatarsEmptyStateMessage',
       desc: '',
       args: [],

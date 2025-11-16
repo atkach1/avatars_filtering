@@ -54,13 +54,14 @@ class _AvatarsQueryPropertyFilterMultiselectScreenState<PropertyValue>
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 24, horizontal: 20),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           /// popup title
           Row(
             children: [
               Text(widget.title, style: Theme.of(context).textTheme.headlineLarge),
               Spacer(),
-              IconButton(onPressed: _onClose, icon: Icon(Icons.close)),
+              IconButton(onPressed: _onClose, icon: Icon(Icons.close_rounded, size: 24)),
             ],
           ),
           const SizedBox(height: 12),
@@ -136,16 +137,10 @@ class _OptionPayload<PropertyValue> extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                optionPresentation.title,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.1, letterSpacing: 0),
-              ),
+              Text(optionPresentation.title, style: Theme.of(context).textTheme.titleMedium),
               if (subtitle != null) ...[
                 const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.4, letterSpacing: 0),
-                ),
+                Text(subtitle, style: Theme.of(context).textTheme.titleSmall),
               ],
             ],
           ),

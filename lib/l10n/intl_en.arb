@@ -24,7 +24,7 @@
 
   "avatarsFilterSelectionApplyActionTitle": "Save",
 
-  "avatarsEmptyStateMessage": "Nothing was found using these filters",
+  "avatarsEmptyStateMessage": "Nothing was found using these filters",
   "avatarsEmptyStateResetFiltersActionTitle": "Clear filters",
 
   "avatarsErrorStateFailureTemplate": "Failed with error:\n{message}",
