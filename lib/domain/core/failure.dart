@@ -5,11 +5,11 @@ sealed class Failure {
   String toMessage();
 }
 
-class UnhandledFailure extends Failure {
+class UnknownFailure extends Failure {
   final dynamic error;
   final StackTrace stackTrace;
 
-  const UnhandledFailure({required this.error, required this.stackTrace});
+  const UnknownFailure({required this.error, required this.stackTrace});
 
   @override
   String toMessage() {

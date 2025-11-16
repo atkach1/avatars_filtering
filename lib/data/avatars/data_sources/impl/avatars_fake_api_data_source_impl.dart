@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../avatars_data_source.dart';
+import '../../dto/avatar_dto.dart';
 import '../../../../domain/avatars/entities/gender.dart';
 import '../../../../domain/avatars/entities/pose.dart';
 import '../../../../domain/avatars/models/avatar_id.dart';
@@ -8,9 +10,6 @@ import '../../../../domain/avatars/models/querying/filtering/avatars_query_filte
 import '../../../../domain/avatars/models/querying/sorting/avatars_query_sort.dart';
 import '../../../../domain/avatars/models/querying/sorting/avatars_query_sort_field.dart';
 import '../../../../domain/avatars/value_objects/age_range.dart';
-import '../../dto/avatar_dto.dart';
-
-import '../avatars_data_source.dart';
 
 class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
   final Random _random;
@@ -20,7 +19,8 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
   @override
   Future<List<AvatarDto>> fetch(AvatarsQuery query) async {
     /// 1. Add small fake delay
-    await Future.delayed(const Duration(milliseconds: 555));
+    final randomDelay = _random.nextInt(1000) + 500;
+    await Future.delayed(Duration(milliseconds: randomDelay));
 
     /// 2. Get all items
     final allAvatars = _allAvatars();
@@ -65,8 +65,8 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     }
 
     /// 2. Check if age is appropriate
-    if (filters.ages.selectedRanges.isNotEmpty) {
-      if (filters.ages.selectedRanges.any((ageRange) => ageRange.contains(avatar.age)) == false) {
+    if (filters.ageRanges.selected.isNotEmpty) {
+      if (filters.ageRanges.selected.any((ageRange) => ageRange.contains(avatar.age)) == false) {
         return false;
       }
     }

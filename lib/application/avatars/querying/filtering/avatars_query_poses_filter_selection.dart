@@ -1,14 +1,22 @@
 import '../../../../domain/avatars/entities/pose.dart';
-import '../../../../domain/avatars/models/querying/filtering/avatars_query_poses_filter.dart';
 
-class AvatarsQueryPosesFilterSelection implements AvatarsQueryPosesFilter {
+class AvatarsQueryPosesFilterSelection {
   final List<Pose> available;
-  @override
   final Set<Pose> selected;
 
   const AvatarsQueryPosesFilterSelection({required this.available, required this.selected});
 
   AvatarsQueryPosesFilterSelection copyWith({required Set<Pose> selected}) {
     return AvatarsQueryPosesFilterSelection(available: available, selected: selected);
+  }
+
+  AvatarsQueryPosesFilterSelection toggle(Pose pose) {
+    final newSelected = Set<Pose>.from(selected);
+    if (newSelected.contains(pose)) {
+      newSelected.remove(pose);
+    } else {
+      newSelected.add(pose);
+    }
+    return AvatarsQueryPosesFilterSelection(available: available, selected: newSelected);
   }
 }

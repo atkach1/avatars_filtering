@@ -1,14 +1,23 @@
 import '../../../../domain/avatars/entities/gender.dart';
-import '../../../../domain/avatars/models/querying/filtering/avatars_query_genders_filter.dart';
 
-class AvatarsQueryGendersFilterSelection implements AvatarsQueryGendersFilter {
+class AvatarsQueryGendersFilterSelection {
   final List<Gender> available;
-  @override
   final Set<Gender> selected;
 
-  const AvatarsQueryGendersFilterSelection({required this.available, required this.selected});
+  AvatarsQueryGendersFilterSelection({required this.available, required Set<Gender> selected})
+    : selected = Set.unmodifiable(selected);
 
   AvatarsQueryGendersFilterSelection copyWith({required Set<Gender> selected}) {
-    return AvatarsQueryGendersFilterSelection(available: available, selected: selected);
+    return AvatarsQueryGendersFilterSelection(available: available, selected: Set.unmodifiable(selected));
+  }
+
+  AvatarsQueryGendersFilterSelection toggle(Gender gender) {
+    final newSelected = Set<Gender>.from(selected);
+    if (newSelected.contains(gender)) {
+      newSelected.remove(gender);
+    } else {
+      newSelected.add(gender);
+    }
+    return AvatarsQueryGendersFilterSelection(available: available, selected: Set.unmodifiable(newSelected));
   }
 }
