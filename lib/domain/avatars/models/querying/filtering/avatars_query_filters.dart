@@ -8,4 +8,8 @@ class AvatarsQueryFilters {
   final AvatarsQueryPosesFilter poses;
 
   const AvatarsQueryFilters({required this.genders, required this.ages, required this.poses});
+
+  bool get isEmpty {
+    return genders.selected.isEmpty && ages.selectedRanges.isEmpty && poses.selected.isEmpty;
+  }
 }
