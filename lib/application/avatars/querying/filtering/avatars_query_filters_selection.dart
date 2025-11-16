@@ -19,12 +19,12 @@ class AvatarsQueryFiltersSelection {
 
   AvatarsQueryFiltersSelection copyWith({
     AvatarsQueryGendersFilterSelection? genders,
-    AvatarsQueryAgeCategoriesFilterSelection? ages,
+    AvatarsQueryAgeCategoriesFilterSelection? ageCategories,
     AvatarsQueryPosesFilterSelection? poses,
   }) {
     return AvatarsQueryFiltersSelection(
       genders: genders ?? this.genders,
-      ageCategories: ages ?? this.ageCategories,
+      ageCategories: ageCategories ?? this.ageCategories,
       poses: poses ?? this.poses,
     );
   }

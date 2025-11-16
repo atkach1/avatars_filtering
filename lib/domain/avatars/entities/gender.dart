@@ -1,1 +1,1 @@
-enum Gender { female, male, nonBinary, secret }
+enum Gender { female, male, nonBinary }

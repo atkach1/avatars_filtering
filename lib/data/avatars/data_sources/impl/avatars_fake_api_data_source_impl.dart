@@ -23,7 +23,7 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     await Future.delayed(Duration(milliseconds: randomDelay));
 
     /// 2. Get all items
-    final allAvatars = _allAvatars();
+    final allAvatars = _allAvatars;
 
     /// 3. Apply query to avatars
     final resultAvatars = _applyQueryToAvatars(allAvatars, query);
@@ -92,15 +92,59 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
   }
 
   /// Pseudo-random generation
-  List<AvatarDto> _allAvatars() {
+  late final List<AvatarDto> _allAvatars = _generateAllAvatars();
+  List<AvatarDto> _generateAllAvatars() {
     /// 1. Declare needed properties for generation
     const count = 100;
-    final names = ["Anna", "Serhio", "Veronika", "Barbara", "Alex", "Victor"];
-    final imagePaths = [
-      "https://www.signivis.com/img/custom/avatars/cristina_avatar.png",
-      "https://www.nicepng.com/png/detail/186-1866063_dicks-out-for-harambe-sample-avatar.png",
-      "https://camo.githubusercontent.com/238055d74a4a963ecc573726f31395a1d523e264c3f17ed5316ca13e21c8a3dc/68747470733a2f2f63646e2e6a7364656c6976722e6e65742f67682f616c6f68652f617661746172732f706e672f6d656d6f5f32302e706e67",
-      "https://www.signivis.com/img/custom/avatars/member-avatar-01.png",
+    final List<_GenderDependentValue> names = [
+      _GenderDependentValue("Anna", supportedGenders: {Gender.female, Gender.nonBinary}),
+      _GenderDependentValue("Veronika", supportedGenders: {Gender.female, Gender.nonBinary}),
+      _GenderDependentValue("Barbara", supportedGenders: {Gender.female, Gender.nonBinary}),
+      _GenderDependentValue("Alex", supportedGenders: {Gender.male, Gender.nonBinary}),
+      _GenderDependentValue("Victor", supportedGenders: {Gender.male, Gender.nonBinary}),
+      _GenderDependentValue("Serhio", supportedGenders: {Gender.male, Gender.nonBinary}),
+    ];
+    final List<_GenderDependentValue> imagePaths = [
+      _GenderDependentValue(
+        "https://www.signivis.com/img/custom/avatars/cristina_avatar.png",
+        supportedGenders: {Gender.female},
+      ),
+      _GenderDependentValue(
+        "https://img.freepik.com/free-vector/smiling-woman-with-braided-hair_1308-174961.jpg?semt=ais_hybrid&w=740&q=80",
+        supportedGenders: {Gender.female},
+      ),
+      _GenderDependentValue(
+        "https://img.freepik.com/free-vector/cheerful-girl-cute-yellow-dresses_24877-81517.jpg?semt=ais_hybrid&w=740&q=80",
+        supportedGenders: {Gender.female},
+      ),
+      _GenderDependentValue(
+        "https://www.shutterstock.com/image-vector/black-woman-smiling-portrait-vector-600nw-2281497689.jpg",
+        supportedGenders: {Gender.female},
+      ),
+      _GenderDependentValue(
+        "https://img.freepik.com/free-vector/smiling-young-man-illustration_1308-174669.jpg",
+        supportedGenders: {Gender.male},
+      ),
+      _GenderDependentValue(
+        "https://www.shutterstock.com/image-vector/man-character-face-avatar-glasses-260nw-562077406.jpg",
+        supportedGenders: {Gender.male},
+      ),
+      _GenderDependentValue(
+        "https://t3.ftcdn.net/jpg/06/32/27/44/360_F_632274405_xKjzs36sfPOEFqggcPDBL0iNYPed18bI.jpg",
+        supportedGenders: {Gender.male},
+      ),
+      _GenderDependentValue(
+        "https://img.freepik.com/free-photo/androgynous-avatar-non-binary-queer-person_23-2151100193.jpg",
+        supportedGenders: {Gender.nonBinary},
+      ),
+      _GenderDependentValue(
+        "https://www.shutterstock.com/image-vector/non-binary-person-vector-illustration-260nw-2233016045.jpg",
+        supportedGenders: {Gender.nonBinary},
+      ),
+      _GenderDependentValue(
+        "https://img.freepik.com/free-photo/androgynous-avatar-non-binary-queer-person_23-2151100221.jpg?t=st=1763088998~exp=1763092598~hmac=935e7fabdc5cbaeac8380ecfe35b53f6973de69385da8704a846ca48e0af3281",
+        supportedGenders: {Gender.nonBinary},
+      ),
     ];
 
     final genders = Gender.values;
@@ -121,27 +165,24 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
 
     /// 3. Let's generate all valid combinations
     final List<_RandomPropertiesCombination> possibleCombinations = [];
-    for (var nameIndex = 0; nameIndex < names.length; nameIndex++) {
-      for (var imagePathIndex = 0; imagePathIndex < imagePaths.length; imagePathIndex++) {
-        for (var gendersIndex = 0; gendersIndex < genders.length; gendersIndex++) {
-          for (var ageRangesIndex = 0; ageRangesIndex < ageRanges.length; ageRangesIndex++) {
-            for (var posesIndex = 0; posesIndex < ageRanges.length; posesIndex++) {
-              final combination = _RandomPropertiesCombination(
-                gender: genders[gendersIndex],
-                ageRange: ageRanges[ageRangesIndex],
-                pose: poses[posesIndex],
-                name: names[nameIndex],
-                imagePath: imagePaths[imagePathIndex],
-              );
-              if (excludingCombination.matches(
-                    gender: combination.gender,
-                    ageRange: combination.ageRange,
-                    pose: combination.pose,
-                  ) ==
-                  false) {
-                possibleCombinations.add(combination);
-              }
-            }
+    for (var gendersIndex = 0; gendersIndex < genders.length; gendersIndex++) {
+      for (var ageRangesIndex = 0; ageRangesIndex < ageRanges.length; ageRangesIndex++) {
+        for (var posesIndex = 0; posesIndex < poses.length; posesIndex++) {
+          final gender = genders[gendersIndex];
+          final ageRange = ageRanges[ageRangesIndex];
+          final pose = poses[posesIndex];
+
+          if (excludingCombination.matches(gender: gender, ageRange: ageRange, pose: pose) == false) {
+            final name = names.randomValueForGender(gender, _random);
+            final imagePath = imagePaths.randomValueForGender(gender, _random);
+            final combination = _RandomPropertiesCombination(
+              gender: gender,
+              ageRange: ageRange,
+              pose: pose,
+              name: name,
+              imagePath: imagePath,
+            );
+            possibleCombinations.add(combination);
           }
         }
       }
@@ -162,6 +203,11 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
       );
       avatars.add(avatar);
     }
+
+    /// 4. Shuffle avatars
+    avatars.shuffle();
+
+    /// 5. Return
     return avatars;
   }
 
@@ -221,5 +267,20 @@ class _FiltersPropertiesCombination {
     }
 
     return true;
+  }
+}
+
+class _GenderDependentValue {
+  final String value;
+  final Set<Gender> supportedGenders;
+
+  const _GenderDependentValue(this.value, {required this.supportedGenders});
+}
+
+extension _RandomItemInList on List<_GenderDependentValue> {
+  String randomValueForGender(Gender gender, Random random) {
+    final appropriateItems = where((item) => item.supportedGenders.contains(gender)).toList();
+    final index = random.nextInt(appropriateItems.length);
+    return appropriateItems[index].value;
   }
 }

@@ -26,7 +26,6 @@ class AvatarsController extends GetxController {
     this._repository, {
     this.queryingDelay = const Duration(milliseconds: 1500),
   }) {
-    final initialQuery = _initialQuerySelection.toQuery();
     _state = AvatarsState(
       querySelection: _initialQuerySelection.obs,
       itemsState: Rx<AvatarsItemsState>(const AvatarsItemsInitialState()),
@@ -62,7 +61,9 @@ class AvatarsController extends GetxController {
 
   void applyNewSelectedAgeCategoriesFilter(Set<AgeCategory> newSelected) {
     final query = _currentQuerySelection;
-    final newFilters = query.filters.copyWith(ages: query.filters.ageCategories.copyWith(selected: newSelected));
+    final newFilters = query.filters.copyWith(
+      ageCategories: query.filters.ageCategories.copyWith(selected: newSelected),
+    );
     _setNewQuery(query.copyWith(filters: newFilters));
   }
 
