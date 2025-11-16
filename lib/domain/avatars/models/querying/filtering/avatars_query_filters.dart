@@ -1,6 +1,6 @@
-import 'avatars_query_age_filter.dart';
+import 'avatars_query_ages_filter.dart';
 import 'avatars_query_genders_filter.dart';
-import 'avatars_query_pose_filter.dart';
+import 'avatars_query_poses_filter.dart';
 
 class AvatarsQueryFilters {
   final AvatarsQueryGendersFilter genders;
