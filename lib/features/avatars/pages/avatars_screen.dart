@@ -32,7 +32,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
         children: [
           /// query row (it always exists and always available for editing)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: sidePadding),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: sidePadding),
             child: Obx(
               () => AvatarsQueryBar(
                 querySelection: controller.state.querySelection.value,

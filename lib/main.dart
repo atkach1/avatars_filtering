@@ -190,7 +190,7 @@ class AvatarsApp extends StatelessWidget {
             fontWeight: FontWeight.w600,
             letterSpacing: 0,
             color: Colors.black,
-            height: 1.0,
+            height: 1.1,
             fontFamily: fontFamily,
           ),
           padding: EdgeInsets.zero,

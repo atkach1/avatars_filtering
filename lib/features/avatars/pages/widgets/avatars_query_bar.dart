@@ -76,9 +76,7 @@ class _FilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilterChip(
-      // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      // labelPadding: EdgeInsets.zero,
-      // padding: EdgeInsets.zero,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -110,11 +108,14 @@ class _FilterBadge extends StatelessWidget {
       height: 16,
       decoration: BoxDecoration(color: theme.chipTheme.labelStyle?.color, shape: BoxShape.circle),
       child: Center(
-        child: Text(
-          string,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.chipTheme.backgroundColor,
-            fontWeight: FontWeight.w700,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text(
+            string,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.chipTheme.backgroundColor,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),
