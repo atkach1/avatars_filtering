@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../application/avatars/querying/avatars_query_selection.dart';
+import '../../../../generated/l10n.dart';
 
 class AvatarsQueryBar extends StatelessWidget {
   final AvatarsQuerySelection querySelection;
@@ -34,17 +35,17 @@ class AvatarsQueryBar extends StatelessWidget {
         children: [
           if (areFiltersEmpty == false) IconButton(onPressed: onFiltersReset, icon: Icon(Icons.close)),
           FilterChip(
-            label: Text("gender"),
+            label: Text(S.of(context).avatarsQueryGendersFilterTitle),
             selected: areGendersEmpty == false,
             onSelected: (_) => onFiltersGendersSelection(),
           ),
           FilterChip(
-            label: Text("age category"),
+            label: Text(S.of(context).avatarsQueryAgeCategoriesFilterTitle),
             selected: areAgesEmpty == false,
             onSelected: (_) => onFiltersAgesSelection(),
           ),
           FilterChip(
-            label: Text("pose"),
+            label: Text(S.of(context).avatarsQueryPosesFilterTitle),
             selected: arePosesEmpty == false,
             onSelected: (_) => onFiltersPosesSelection(),
           ),

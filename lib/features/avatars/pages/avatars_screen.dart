@@ -14,13 +14,15 @@ import 'widgets/avatars_empty_state.dart';
 import '../controllers/avatars_controller.dart';
 import '../controllers/avatars_items_state.dart';
 
+import '../../../generated/l10n.dart';
+
 class AvatarsScreen extends GetView<AvatarsController> {
   const AvatarsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('avatars (localize me)')),
+      appBar: AppBar(title: Text(S.of(context).avatarsScreenTitle)),
       body: Column(
         children: [
           /// query row (it always exists and always available for editing)
@@ -50,7 +52,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
                     case AvatarsItemsErrorState _:
                       return Align(
                         alignment: Alignment.topCenter,
-                        child: Text("Failed with error:\n${state.message}."),
+                        child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
                       );
                     case AvatarsItemsReadyState _:
                       return AvatarsGrid(items: state.items);

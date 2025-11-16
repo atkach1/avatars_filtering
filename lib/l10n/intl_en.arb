@@ -1,0 +1,31 @@
+{
+  "avatarsScreenTitle": "Avatars",
+
+  "avatarsQueryGendersFilterTitle": "Gender",
+  "avatarsGendersFilterSelectionTitle": "Gender",
+  "avatarGenderFemale": "Woman",
+  "avatarGenderMale": "Men",
+  "avatarGenderNonBinary": "Non binary",
+
+  "avatarsQueryAgeCategoriesFilterTitle": "Age",
+  "avatarsAgeCategoriesFilterSelectionTitle": "Age",
+  "avatarAgeCategoryYoungAdults": "Young adults",
+  "avatarAgeCategoryAdults": "Adults",
+  "avatarAgeCategoryMiddleAgedAdults": "Middle-aged adults",
+  "avatarAgeCategoryOlderAdults": "Older adults",
+
+  "avatarsQueryPosesFilterTitle": "Pose",
+  "avatarsPosesFilterSelectionTitle": "Pose",
+  "avatarPoseStanding": "Standing",
+  "avatarPoseSitting": "Sitting",
+  "avatarPoseSelfie": "Selfie",
+  "avatarPoseCarSelfie": "Car selfie",
+  "avatarPoseWaling": "Walking",
+
+  "avatarsFilterSelectionApplyActionTitle": "Save",
+
+  "avatarsEmptyStateMessage": "Nothing was found using these filters",
+  "avatarsEmptyStateResetFiltersActionTitle": "Clear filters",
+
+  "avatarsErrorStateFailureTemplate": "Failed with error:\n{message}"
+}

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../../domain/avatars/models/avatar.dart';
+import '../../../../l10n/localized_extensions/gender_localization.dart';
 
 class AvatarCard extends StatelessWidget {
   final Avatar avatar;
@@ -25,7 +27,13 @@ class AvatarCard extends StatelessWidget {
               children: [
                 Text(avatar.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 4),
-                Row(children: [Text(avatar.gender.toString()), const SizedBox(width: 8), Text(avatar.age.toString())]),
+                Row(
+                  children: [
+                    Text(avatar.gender.toText(context)),
+                    const SizedBox(width: 8),
+                    Text(avatar.age.toString()),
+                  ],
+                ),
               ],
             ),
           ),
