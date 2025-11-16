@@ -273,6 +273,16 @@ class S {
       args: [message],
     );
   }
+
+  /// `{gender} • {age}`
+  String avatarCardAdditionalInformationTemplate(Object gender, Object age) {
+    return Intl.message(
+      '$gender • $age',
+      name: 'avatarCardAdditionalInformationTemplate',
+      desc: '',
+      args: [gender, age],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

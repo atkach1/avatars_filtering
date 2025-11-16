@@ -4,10 +4,11 @@ class AvatarsQueryAgeCategoriesFilterSelection {
   final List<AgeCategory> available;
   final Set<AgeCategory> selected;
 
-  const AvatarsQueryAgeCategoriesFilterSelection({required this.available, required this.selected});
+  AvatarsQueryAgeCategoriesFilterSelection({required this.available, required Set<AgeCategory> selected})
+    : selected = Set.unmodifiable(selected);
 
   AvatarsQueryAgeCategoriesFilterSelection copyWith({required Set<AgeCategory> selected}) {
-    return AvatarsQueryAgeCategoriesFilterSelection(available: available, selected: selected);
+    return AvatarsQueryAgeCategoriesFilterSelection(available: available, selected: Set.unmodifiable(selected));
   }
 
   AvatarsQueryAgeCategoriesFilterSelection toggle(AgeCategory ageCategory) {
@@ -17,6 +18,6 @@ class AvatarsQueryAgeCategoriesFilterSelection {
     } else {
       newSelected.add(ageCategory);
     }
-    return AvatarsQueryAgeCategoriesFilterSelection(available: available, selected: newSelected);
+    return AvatarsQueryAgeCategoriesFilterSelection(available: available, selected: Set.unmodifiable(newSelected));
   }
 }

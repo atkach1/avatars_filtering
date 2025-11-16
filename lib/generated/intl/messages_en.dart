@@ -20,7 +20,9 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(message) => "Failed with error:\n${message}";
+  static String m0(gender, age) => "${gender} • ${age}";
+
+  static String m1(message) => "Failed with error:\n${message}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -34,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarAgeCategoryYoungAdults": MessageLookupByLibrary.simpleMessage(
       "Young adults",
     ),
+    "avatarCardAdditionalInformationTemplate": m0,
     "avatarGenderFemale": MessageLookupByLibrary.simpleMessage("Woman"),
     "avatarGenderMale": MessageLookupByLibrary.simpleMessage("Men"),
     "avatarGenderNonBinary": MessageLookupByLibrary.simpleMessage("Non binary"),
@@ -49,7 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "avatarsEmptyStateResetFiltersActionTitle":
         MessageLookupByLibrary.simpleMessage("Clear filters"),
-    "avatarsErrorStateFailureTemplate": m0,
+    "avatarsErrorStateFailureTemplate": m1,
     "avatarsFilterSelectionApplyActionTitle":
         MessageLookupByLibrary.simpleMessage("Save"),
     "avatarsGendersFilterSelectionTitle": MessageLookupByLibrary.simpleMessage(

@@ -19,8 +19,8 @@ class AvatarsQueryGendersFilterScreen extends StatelessWidget {
       title: s.avatarsGendersFilterSelectionTitle,
       available: filtersSelection.available,
       selected: filtersSelection.selected,
-      propertyValueWidgetBuilder: (gender) {
-        return Text(gender.toText(context));
+      propertyValuePresentationBuilder: (gender) {
+        return AvatarsQueryPropertyFilterPresentationStandard(title: gender.toText(context), subtitle: null);
       },
       onFinished: onFinished,
       applyActionTitle: s.avatarsFilterSelectionApplyActionTitle,

@@ -20,13 +20,10 @@ class AvatarsQueryAgeCategoriesFilterScreen extends StatelessWidget {
       title: s.avatarsGendersFilterSelectionTitle,
       available: filtersSelection.available,
       selected: filtersSelection.selected,
-      propertyValueWidgetBuilder: (ageCategory) {
-        return Column(
-          children: [
-            Text(ageCategory.identifier.toText(context)),
-            const SizedBox(height: 4),
-            Text(ageCategory.range.toText(context)),
-          ],
+      propertyValuePresentationBuilder: (ageCategory) {
+        return AvatarsQueryPropertyFilterPresentationStandard(
+          title: ageCategory.identifier.toText(context),
+          subtitle: ageCategory.range.toText(context),
         );
       },
       onFinished: onFinished,

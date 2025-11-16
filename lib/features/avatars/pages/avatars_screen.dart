@@ -8,7 +8,7 @@ import 'avatars_query_genders_filter_screen.dart';
 import 'avatars_query_poses_filter_screen.dart';
 
 import 'widgets/avatars_query_bar.dart';
-import 'widgets/avatars_grid.dart';
+import 'widgets/avatars_sliver_grid.dart';
 import 'widgets/avatars_empty_state.dart';
 
 import '../controllers/avatars_controller.dart';
@@ -21,18 +21,27 @@ class AvatarsScreen extends GetView<AvatarsController> {
 
   @override
   Widget build(BuildContext context) {
+    const sidePadding = 20.0;
+    const itemsStateTopPadding = 24.0;
+    const loadingIndicatorTopPadding = itemsStateTopPadding * 2;
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       appBar: AppBar(title: Text(S.of(context).avatarsScreenTitle)),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// query row (it always exists and always available for editing)
-          Obx(
-            () => AvatarsQueryBar(
-              querySelection: controller.state.querySelection.value,
-              onFiltersGendersSelection: () => _openFilterGendersBottomSheet(controller),
-              onFiltersAgesSelection: () => _openFilterAgesBottomSheet(controller),
-              onFiltersPosesSelection: () => _openFilterPosesBottomSheet(controller),
-              onFiltersReset: () => controller.resetFilters(),
+          Container(
+            color: Colors.purple,
+            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: sidePadding),
+            child: Obx(
+              () => AvatarsQueryBar(
+                querySelection: controller.state.querySelection.value,
+                onFiltersGendersSelection: () => _openFilterGendersBottomSheet(controller),
+                onFiltersAgesSelection: () => _openFilterAgesBottomSheet(controller),
+                onFiltersPosesSelection: () => _openFilterPosesBottomSheet(controller),
+                onFiltersReset: () => controller.resetFilters(),
+              ),
             ),
           ),
 
@@ -46,16 +55,37 @@ class AvatarsScreen extends GetView<AvatarsController> {
                   switch (state) {
                     case AvatarsItemsInitialState _:
                     case AvatarsItemsLoadingState _:
-                      return const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator());
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          left: sidePadding,
+                          right: sidePadding,
+                          top: loadingIndicatorTopPadding,
+                        ),
+                        child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
+                      );
                     case AvatarsItemsEmptyState _:
-                      return AvatarsEmptyState(onResetFilters: controller.resetFilters);
+                      return Padding(
+                        padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+                        child: AvatarsEmptyState(onResetFilters: controller.resetFilters),
+                      );
                     case AvatarsItemsErrorState _:
-                      return Align(
-                        alignment: Alignment.topCenter,
-                        child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
+                      return Padding(
+                        padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
+                        ),
                       );
                     case AvatarsItemsReadyState _:
-                      return AvatarsGrid(items: state.items);
+                      return AvatarsSliverGrid(
+                        items: state.items,
+                        padding: EdgeInsets.only(
+                          left: sidePadding,
+                          right: sidePadding,
+                          bottom: bottomPadding,
+                          top: itemsStateTopPadding,
+                        ),
+                      );
                   }
                 }),
 
@@ -65,6 +95,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
                       ? Positioned.fill(
                           child: Container(
                             color: Colors.white.withAlpha(127),
+                            padding: EdgeInsets.only(top: loadingIndicatorTopPadding),
                             child: Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
                           ),
                         )

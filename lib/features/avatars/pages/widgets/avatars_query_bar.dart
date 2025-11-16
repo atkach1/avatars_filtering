@@ -9,6 +9,7 @@ class AvatarsQueryBar extends StatelessWidget {
   final VoidCallback onFiltersAgesSelection;
   final VoidCallback onFiltersPosesSelection;
   final VoidCallback onFiltersReset;
+  final double spacing;
 
   const AvatarsQueryBar({
     super.key,
@@ -17,6 +18,7 @@ class AvatarsQueryBar extends StatelessWidget {
     required this.onFiltersAgesSelection,
     required this.onFiltersPosesSelection,
     required this.onFiltersReset,
+    this.spacing = 12.0,
   });
 
   @override
@@ -27,30 +29,30 @@ class AvatarsQueryBar extends StatelessWidget {
 
     final areFiltersEmpty = areGendersEmpty && areAgesEmpty && arePosesEmpty;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          if (areFiltersEmpty == false) IconButton(onPressed: onFiltersReset, icon: Icon(Icons.close)),
-          FilterChip(
+    return Wrap(
+      spacing: spacing,
+      runSpacing: spacing,
+      children: [
+        if (areFiltersEmpty == false) IconButton(onPressed: onFiltersReset, icon: Icon(Icons.close)),
+        Container(
+          color: Colors.yellow,
+          child: FilterChip(
             label: Text(S.of(context).avatarsQueryGendersFilterTitle),
             selected: areGendersEmpty == false,
             onSelected: (_) => onFiltersGendersSelection(),
           ),
-          FilterChip(
-            label: Text(S.of(context).avatarsQueryAgeCategoriesFilterTitle),
-            selected: areAgesEmpty == false,
-            onSelected: (_) => onFiltersAgesSelection(),
-          ),
-          FilterChip(
-            label: Text(S.of(context).avatarsQueryPosesFilterTitle),
-            selected: arePosesEmpty == false,
-            onSelected: (_) => onFiltersPosesSelection(),
-          ),
-        ],
-      ),
+        ),
+        FilterChip(
+          label: Text(S.of(context).avatarsQueryAgeCategoriesFilterTitle),
+          selected: areAgesEmpty == false,
+          onSelected: (_) => onFiltersAgesSelection(),
+        ),
+        FilterChip(
+          label: Text(S.of(context).avatarsQueryPosesFilterTitle),
+          selected: arePosesEmpty == false,
+          onSelected: (_) => onFiltersPosesSelection(),
+        ),
+      ],
     );
   }
 }

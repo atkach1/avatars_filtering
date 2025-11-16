@@ -27,5 +27,7 @@
   "avatarsEmptyStateMessage": "Nothing was found using these filters",
   "avatarsEmptyStateResetFiltersActionTitle": "Clear filters",
 
-  "avatarsErrorStateFailureTemplate": "Failed with error:\n{message}"
+  "avatarsErrorStateFailureTemplate": "Failed with error:\n{message}",
+
+  "avatarCardAdditionalInformationTemplate": "{gender} • {age}"
 }

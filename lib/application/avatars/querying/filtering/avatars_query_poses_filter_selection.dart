@@ -4,10 +4,11 @@ class AvatarsQueryPosesFilterSelection {
   final List<Pose> available;
   final Set<Pose> selected;
 
-  const AvatarsQueryPosesFilterSelection({required this.available, required this.selected});
+  AvatarsQueryPosesFilterSelection({required this.available, required Set<Pose> selected})
+    : selected = Set.unmodifiable(selected);
 
   AvatarsQueryPosesFilterSelection copyWith({required Set<Pose> selected}) {
-    return AvatarsQueryPosesFilterSelection(available: available, selected: selected);
+    return AvatarsQueryPosesFilterSelection(available: available, selected: Set.unmodifiable(selected));
   }
 
   AvatarsQueryPosesFilterSelection toggle(Pose pose) {
@@ -17,6 +18,6 @@ class AvatarsQueryPosesFilterSelection {
     } else {
       newSelected.add(pose);
     }
-    return AvatarsQueryPosesFilterSelection(available: available, selected: newSelected);
+    return AvatarsQueryPosesFilterSelection(available: available, selected: Set.unmodifiable(newSelected));
   }
 }

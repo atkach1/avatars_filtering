@@ -125,7 +125,10 @@ class AvatarsController extends GetxController {
     final result = requestResult.result;
     switch (result) {
       case SuccessResult<AvatarsQueryResult, Failure> _:
-        _state.itemsState.value = AvatarsItemsReadyState(requestQuery, result.success.items);
+        final isEmpty = result.success.items.isEmpty;
+        _state.itemsState.value = isEmpty
+            ? AvatarsItemsEmptyState(requestQuery)
+            : AvatarsItemsReadyState(requestQuery, result.success.items);
       case FailureResult<AvatarsQueryResult, Failure> _:
         _state.itemsState.value = AvatarsItemsErrorState(requestQuery, result.failure.toMessage());
     }

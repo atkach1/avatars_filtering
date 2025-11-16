@@ -22,13 +22,21 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     final randomDelay = _random.nextInt(1000) + 500;
     await Future.delayed(Duration(milliseconds: randomDelay));
 
-    /// 2. Get all items
+    /// 2. Maybe it's time to throw the error?
+    final isErrorTime = _random.nextInt(10) == 6;
+    if (isErrorTime) {
+      throw UnsupportedError(
+        "This is time to show how error state handling works.\nChoose any other filter options and start again.\nTo see empty state select (men, 25-39, standing) filters.",
+      );
+    }
+
+    /// 3. Get all items
     final allAvatars = _allAvatars;
 
-    /// 3. Apply query to avatars
+    /// 4. Apply query to avatars
     final resultAvatars = _applyQueryToAvatars(allAvatars, query);
 
-    /// 4. Return result
+    /// 5. Return result
     return resultAvatars;
   }
 

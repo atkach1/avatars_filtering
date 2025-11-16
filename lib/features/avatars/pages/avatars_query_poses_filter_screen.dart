@@ -19,8 +19,8 @@ class AvatarsQueryPosesFilterScreen extends StatelessWidget {
       title: s.avatarsPosesFilterSelectionTitle,
       available: filtersSelection.available,
       selected: filtersSelection.selected,
-      propertyValueWidgetBuilder: (pose) {
-        return Text(pose.toText(context));
+      propertyValuePresentationBuilder: (pose) {
+        return AvatarsQueryPropertyFilterPresentationStandard(title: pose.toText(context), subtitle: null);
       },
       onFinished: onFinished,
       applyActionTitle: s.avatarsFilterSelectionApplyActionTitle,
