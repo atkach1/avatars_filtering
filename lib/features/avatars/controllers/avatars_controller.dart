@@ -24,7 +24,7 @@ class AvatarsController extends GetxController {
   AvatarsController(
     this._initialQuerySelection,
     this._repository, {
-    this.queryingDelay = const Duration(milliseconds: 1500),
+    this.queryingDelay = const Duration(milliseconds: 200),
   }) {
     _state = AvatarsState(
       querySelection: _initialQuerySelection.obs,

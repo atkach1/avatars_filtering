@@ -59,19 +59,19 @@ class AvatarsScreen extends GetView<AvatarsController> {
               ),
             ),
           ),
-
-          /// isWaitingToApplyNewQuery activity indicator
-          Obx(() {
-            final isPreparing = controller.state.isWaitingToApplyNewQuery.value;
-            return SliverToBoxAdapter(
-              child: isPreparing
-                  ? Padding(
-                      padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: loadingIndicatorTopPadding),
-                      child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
-                    )
-                  : const SizedBox(),
-            );
-          }),
+          //
+          // /// isWaitingToApplyNewQuery activity indicator
+          // Obx(() {
+          //   final isPreparing = controller.state.isWaitingToApplyNewQuery.value;
+          //   return SliverToBoxAdapter(
+          //     child: isPreparing
+          //         ? Padding(
+          //             padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: loadingIndicatorTopPadding),
+          //             child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
+          //           )
+          //         : const SizedBox(),
+          //   );
+          // }),
 
           /// items state
           Obx(() {
