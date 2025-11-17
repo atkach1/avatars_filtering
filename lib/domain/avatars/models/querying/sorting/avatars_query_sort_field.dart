@@ -1,1 +1,1 @@
-enum AvatarsQuerySortField { name }
+enum AvatarsQuerySortField { addedAt }

@@ -92,9 +92,13 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
 
   List<AvatarDto> _sortedAvatars(List<AvatarDto> originAvatars, AvatarsQuerySort sort) {
     switch (sort.field) {
-      case AvatarsQuerySortField.name:
+      case AvatarsQuerySortField.addedAt:
         final sortedAvatars = originAvatars.toList(growable: true);
-        sortedAvatars.sort((a, b) => sort.ascending ? a.name.compareTo(b.name) : b.name.compareTo(a.name));
+
+        /// there is no addedAt field now. Just let's sort by id (it is generated string with int index)
+        sortedAvatars.sort(
+          (a, b) => sort.ascending ? a.id.value.compareTo(b.id.value) : b.id.value.compareTo(a.id.value),
+        );
         return sortedAvatars.toList(growable: false);
     }
   }
@@ -114,27 +118,27 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     ];
     final List<_GenderDependentValue> imagePaths = [
       _GenderDependentValue(
-        "https://www.signivis.com/img/custom/avatars/cristina_avatar.png",
+        "https://www.shutterstock.com/image-vector/vector-bright-portrait-beautiful-brunette-600nw-2452267975.jpg",
         supportedGenders: {Gender.female},
       ),
       _GenderDependentValue(
-        "https://img.freepik.com/free-vector/smiling-woman-with-braided-hair_1308-174961.jpg?semt=ais_hybrid&w=740&q=80",
+        "https://st.depositphotos.com/1695244/57429/i/1600/depositphotos_574299338-stock-photo-sci-south-asian-indian-poc.jpg",
         supportedGenders: {Gender.female},
       ),
       _GenderDependentValue(
-        "https://img.freepik.com/free-vector/cheerful-girl-cute-yellow-dresses_24877-81517.jpg?semt=ais_hybrid&w=740&q=80",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB7A3SFJR2-JONLKfoc7_mmjPv5Xxyn2vTvg&s",
         supportedGenders: {Gender.female},
       ),
       _GenderDependentValue(
-        "https://www.shutterstock.com/image-vector/black-woman-smiling-portrait-vector-600nw-2281497689.jpg",
+        "https://images.nightcafe.studio/jobs/C3X2nZyZy761h5cdDlAo/C3X2nZyZy761h5cdDlAo--1--mj3rl.jpg",
         supportedGenders: {Gender.female},
       ),
       _GenderDependentValue(
-        "https://img.freepik.com/free-vector/smiling-young-man-illustration_1308-174669.jpg",
+        "https://media.istockphoto.com/id/1331350936/vector/male-avatar-icon.jpg?s=612x612&w=is&k=20&c=NlbEXPSiXq54fD883YRPnRJSr6Ubic2TXPwA3-CLFNo=",
         supportedGenders: {Gender.male},
       ),
       _GenderDependentValue(
-        "https://www.shutterstock.com/image-vector/man-character-face-avatar-glasses-260nw-562077406.jpg",
+        "https://imgcdn.stablediffusionweb.com/2024/4/24/d09b5730-7f2e-4d13-aed5-1505efcbdcff.jpg",
         supportedGenders: {Gender.male},
       ),
       _GenderDependentValue(
@@ -146,7 +150,7 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
         supportedGenders: {Gender.nonBinary},
       ),
       _GenderDependentValue(
-        "https://www.shutterstock.com/image-vector/non-binary-person-vector-illustration-260nw-2233016045.jpg",
+        "https://static.wikia.nocookie.net/26de81c4-c419-4f1a-8b43-be36ec2927b8/scale-to-width/755",
         supportedGenders: {Gender.nonBinary},
       ),
       _GenderDependentValue(
@@ -157,7 +161,7 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
 
     final genders = Gender.values;
     final ageRanges = [
-      AgeToRange(to: 18),
+      AgeFromToRange(from: 18, to: 24),
       AgeFromToRange(from: 25, to: 39),
       AgeFromToRange(from: 40, to: 64),
       AgeFromRange(from: 65),
@@ -172,17 +176,30 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
     );
 
     /// 3. Let's generate all valid combinations
+    final Map<Gender, String> lastImagePathsForGender = {};
     final List<_RandomPropertiesCombination> possibleCombinations = [];
-    for (var gendersIndex = 0; gendersIndex < genders.length; gendersIndex++) {
+    for (var posesIndex = 0; posesIndex < poses.length; posesIndex++) {
       for (var ageRangesIndex = 0; ageRangesIndex < ageRanges.length; ageRangesIndex++) {
-        for (var posesIndex = 0; posesIndex < poses.length; posesIndex++) {
+        for (var gendersIndex = 0; gendersIndex < genders.length; gendersIndex++) {
           final gender = genders[gendersIndex];
           final ageRange = ageRanges[ageRangesIndex];
           final pose = poses[posesIndex];
 
           if (excludingCombination.matches(gender: gender, ageRange: ageRange, pose: pose) == false) {
             final name = names.randomValueForGender(gender, _random);
-            final imagePath = imagePaths.randomValueForGender(gender, _random);
+
+            var imagePath = imagePaths.randomValueForGender(gender, _random);
+
+            /// try to make it more random (image is the most important here)
+            final lastImagePathForGender = lastImagePathsForGender[gender];
+            if (lastImagePathForGender == imagePath) {
+              imagePath = imagePaths.randomValueForGender(gender, _random);
+              if (imagePath == lastImagePathForGender) {
+                print("Image for gender. the same is generated.");
+              }
+            }
+            lastImagePathsForGender[gender] = imagePath;
+
             final combination = _RandomPropertiesCombination(
               gender: gender,
               ageRange: ageRange,
@@ -212,10 +229,7 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
       avatars.add(avatar);
     }
 
-    /// 4. Shuffle avatars
-    avatars.shuffle();
-
-    /// 5. Return
+    /// 4. Return
     return avatars;
   }
 

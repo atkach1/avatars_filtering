@@ -49,7 +49,7 @@ class AvatarsBinding extends Bindings {
         ),
         poses: AvatarsQueryPosesFilterSelection(available: Pose.values.toList(), selected: {}),
       ),
-      sort: AvatarsQuerySortSelection(field: AvatarsQuerySortField.name, ascending: true),
+      sort: AvatarsQuerySortSelection(field: AvatarsQuerySortField.addedAt, ascending: true),
     );
 
     // controller
