@@ -21,93 +21,181 @@ class AvatarsScreen extends GetView<AvatarsController> {
 
   @override
   Widget build(BuildContext context) {
-    const sidePadding = 20.0;
+    const sidePadding = 12.0;
     const itemsStateTopPadding = 24.0;
     const loadingIndicatorTopPadding = itemsStateTopPadding * 2;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
+    final screenTitle = S.of(context).avatarsScreenTitle;
     return Scaffold(
-      appBar: AppBar(title: Text(S.of(context).avatarsScreenTitle)),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      body: CustomScrollView(
+        slivers: [
+          /// app bar
+          SliverAppBar(
+            pinned: true,
+            floating: true,
+            expandedHeight: 90,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            flexibleSpace: FlexibleSpaceBar(
+              centerTitle: false,
+              titlePadding: const EdgeInsets.only(left: sidePadding, bottom: 0),
+              title: Text(screenTitle),
+              collapseMode: CollapseMode.parallax,
+            ),
+          ),
+
           /// query row (it always exists and always available for editing)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: sidePadding),
-            child: Obx(
-              () => AvatarsQueryBar(
-                querySelection: controller.state.querySelection.value,
-                onFiltersGendersSelection: () => _openFilterGendersBottomSheet(controller),
-                onFiltersAgesSelection: () => _openFilterAgesBottomSheet(controller),
-                onFiltersPosesSelection: () => _openFilterPosesBottomSheet(controller),
-                onFiltersReset: () => controller.resetFilters(),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: sidePadding),
+              child: Obx(
+                () => AvatarsQueryBar(
+                  querySelection: controller.state.querySelection.value,
+                  onFiltersGendersSelection: () => _openFilterGendersBottomSheet(controller),
+                  onFiltersAgesSelection: () => _openFilterAgesBottomSheet(controller),
+                  onFiltersPosesSelection: () => _openFilterPosesBottomSheet(controller),
+                  onFiltersReset: () => controller.resetFilters(),
+                ),
               ),
             ),
           ),
 
           /// items
-          Expanded(
-            child: Stack(
-              children: [
-                /// state
-                Obx(() {
-                  final state = controller.state.itemsState.value;
-                  switch (state) {
-                    case AvatarsItemsInitialState _:
-                    case AvatarsItemsLoadingState _:
-                      return Padding(
-                        padding: EdgeInsets.only(
-                          left: sidePadding,
-                          right: sidePadding,
-                          top: loadingIndicatorTopPadding,
-                        ),
-                        child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
-                      );
-                    case AvatarsItemsEmptyState _:
-                      return Padding(
-                        padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
-                        child: AvatarsEmptyState(onResetFilters: controller.resetFilters),
-                      );
-                    case AvatarsItemsErrorState _:
-                      return Padding(
-                        padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
-                        ),
-                      );
-                    case AvatarsItemsReadyState _:
-                      return AvatarsSliverGrid(
-                        items: state.items,
-                        padding: EdgeInsets.only(
-                          left: sidePadding,
-                          right: sidePadding,
-                          bottom: bottomPadding,
-                          top: itemsStateTopPadding,
-                        ),
-                      );
-                  }
-                }),
+          Obx(() {
+            final state = controller.state.itemsState.value;
 
-                /// activity indicator if preparing to fetch
-                Obx(
-                  () => controller.state.isWaitingToApplyNewQuery.value
-                      ? Positioned.fill(
-                          child: Container(
-                            color: Colors.white.withAlpha(128),
-                            padding: EdgeInsets.only(top: loadingIndicatorTopPadding),
-                            child: Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
-                          ),
-                        )
-                      : const SizedBox(),
-                ),
-              ],
-            ),
-          ),
+            switch (state) {
+              case AvatarsItemsInitialState _:
+              case AvatarsItemsLoadingState _:
+                return SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: loadingIndicatorTopPadding),
+                    child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
+                  ),
+                );
+                return Container(color: Colors.green, height: 100, width: 200);
+              case AvatarsItemsEmptyState _:
+                return SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+                    child: Align(
+                      alignment: Alignment(0.0, -0.65),
+                      child: AvatarsEmptyState(onResetFilters: controller.resetFilters),
+                    ),
+                  ),
+                );
+                return Container(color: Colors.green, height: 100, width: 200);
+              case AvatarsItemsErrorState _:
+                return SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
+                    ),
+                  ),
+                );
+              // return Container(color: Colors.green, height: 100, width: 200);
+              case AvatarsItemsReadyState _:
+                // return SliverToBoxAdapter(child: Container(color: Colors.green, height: 100, width: 200));
+                return AvatarsSliverGrid(
+                  items: state.items,
+                  padding: EdgeInsets.only(
+                    left: sidePadding,
+                    right: sidePadding,
+                    bottom: bottomPadding,
+                    top: itemsStateTopPadding,
+                  ),
+                );
+            }
+          }),
         ],
       ),
     );
   }
 
+  // return Scaffold(
+  //   appBar: AppBar(title: Text(S.of(context).avatarsScreenTitle)),
+  //   body: Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       /// query row (it always exists and always available for editing)
+  //       Padding(
+  //         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: sidePadding),
+  //         child: Obx(
+  //           () => AvatarsQueryBar(
+  //             querySelection: controller.state.querySelection.value,
+  //             onFiltersGendersSelection: () => _openFilterGendersBottomSheet(controller),
+  //             onFiltersAgesSelection: () => _openFilterAgesBottomSheet(controller),
+  //             onFiltersPosesSelection: () => _openFilterPosesBottomSheet(controller),
+  //             onFiltersReset: () => controller.resetFilters(),
+  //           ),
+  //         ),
+  //       ),
+  //
+  //       /// items
+  //       Expanded(
+  //         child: Stack(
+  //           children: [
+  //             /// state
+  //             Obx(() {
+  //               final state = controller.state.itemsState.value;
+  //               switch (state) {
+  //                 case AvatarsItemsInitialState _:
+  //                 case AvatarsItemsLoadingState _:
+  //                   return Padding(
+  //                     padding: EdgeInsets.only(
+  //                       left: sidePadding,
+  //                       right: sidePadding,
+  //                       top: loadingIndicatorTopPadding,
+  //                     ),
+  //                     child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
+  //                   );
+  //                 case AvatarsItemsEmptyState _:
+  //                   return Padding(
+  //                     padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+  //                     child: AvatarsEmptyState(onResetFilters: controller.resetFilters),
+  //                   );
+  //                 case AvatarsItemsErrorState _:
+  //                   return Padding(
+  //                     padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+  //                     child: Align(
+  //                       alignment: Alignment.topCenter,
+  //                       child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
+  //                     ),
+  //                   );
+  //                 case AvatarsItemsReadyState _:
+  //                   return AvatarsSliverGrid(
+  //                     items: state.items,
+  //                     padding: EdgeInsets.only(
+  //                       left: sidePadding,
+  //                       right: sidePadding,
+  //                       bottom: bottomPadding,
+  //                       top: itemsStateTopPadding,
+  //                     ),
+  //                   );
+  //               }
+  //             }),
+  //
+  //             /// activity indicator if preparing to fetch
+  //             Obx(
+  //               () => controller.state.isWaitingToApplyNewQuery.value
+  //                   ? Positioned.fill(
+  //                       child: Container(
+  //                         color: Colors.white.withAlpha(128),
+  //                         padding: EdgeInsets.only(top: loadingIndicatorTopPadding),
+  //                         child: Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
+  //                       ),
+  //                     )
+  //                   : const SizedBox(),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ],
+  //   ),
+  // );
   //<editor-fold desc="Open bottom sheets (filters)">
   void _openFilterGendersBottomSheet(AvatarsController controller) {
     final genders = controller.state.querySelection.value.filters.genders;

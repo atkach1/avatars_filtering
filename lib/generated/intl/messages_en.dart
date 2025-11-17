@@ -69,6 +69,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarsQueryPosesFilterTitle": MessageLookupByLibrary.simpleMessage(
       "Pose",
     ),
-    "avatarsScreenTitle": MessageLookupByLibrary.simpleMessage("Avatars"),
+    "avatarsScreenTitle": MessageLookupByLibrary.simpleMessage("All avatars"),
   };
 }

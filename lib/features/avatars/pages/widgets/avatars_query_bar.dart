@@ -81,12 +81,9 @@ class _FilterChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           label,
-          if (count > 0) ...[
-            const SizedBox(width: 4),
-            _FilterBadge(count.toString()),
-            const SizedBox(width: 8),
-            Icon(Icons.keyboard_arrow_down_outlined, size: 16),
-          ],
+          if (count > 0) ...[const SizedBox(width: 4), _FilterBadge(count.toString())],
+          const SizedBox(width: 8),
+          Icon(Icons.keyboard_arrow_down_outlined, size: 16),
         ],
       ),
       selected: false,

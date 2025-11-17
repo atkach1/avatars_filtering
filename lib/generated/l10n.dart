@@ -54,10 +54,10 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Avatars`
+  /// `All avatars`
   String get avatarsScreenTitle {
     return Intl.message(
-      'Avatars',
+      'All avatars',
       name: 'avatarsScreenTitle',
       desc: '',
       args: [],

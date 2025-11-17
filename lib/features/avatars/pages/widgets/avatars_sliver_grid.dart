@@ -28,16 +28,19 @@ class AvatarsSliverGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
+    return SliverPadding(
       padding: padding,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: itemsPerRow,
-        mainAxisSpacing: rowsSpacing,
-        crossAxisSpacing: itemsSpacing,
-        childAspectRatio: cellAspectRatio,
+      sliver: SliverGrid(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: itemsPerRow,
+          mainAxisSpacing: rowsSpacing,
+          crossAxisSpacing: itemsSpacing,
+          childAspectRatio: cellAspectRatio,
+        ),
+        delegate: SliverChildBuilderDelegate((context, i) {
+          return AvatarCard(avatar: items[i], padding: cellPadding, borderRadius: cellBorderRadius);
+        }, childCount: items.length),
       ),
-      itemCount: items.length,
-      itemBuilder: (_, i) => AvatarCard(avatar: items[i], padding: cellPadding, borderRadius: cellBorderRadius),
     );
   }
 }

@@ -38,8 +38,8 @@ class AvatarsApp extends StatelessWidget {
           onPrimary: Colors.white,
           onSecondary: Colors.white,
         ),
-        primaryTextTheme: const TextTheme(
-          /// title
+        textTheme: TextTheme(
+          // used in sliver.appbar.flexible
           titleLarge: TextStyle(
             fontSize: 20.0,
             fontWeight: FontWeight.w700,
@@ -48,8 +48,6 @@ class AvatarsApp extends StatelessWidget {
             letterSpacing: 0,
             fontFamily: fontFamily,
           ),
-        ),
-        textTheme: TextTheme(
           displayLarge: TextStyle(
             fontSize: 57.0,
             fontWeight: FontWeight.bold,

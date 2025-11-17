@@ -11,8 +11,8 @@ class AvatarsEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Spacer(flex: 1),
         Image.asset("assets/images/avatars/avatars_filters_empty_state/avatars_filters_empty_state.png"),
         Text(
           S.of(context).avatarsEmptyStateMessage,
@@ -21,7 +21,6 @@ class AvatarsEmptyState extends StatelessWidget {
         ),
         const SizedBox(height: 32),
         OutlinedButton(onPressed: onResetFilters, child: Text(S.of(context).avatarsEmptyStateResetFiltersActionTitle)),
-        Spacer(flex: 2),
       ],
     );
   }
