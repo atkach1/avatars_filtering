@@ -194,9 +194,6 @@ class AvatarsFakeApiDataSourceImpl implements AvatarsDataSource {
             final lastImagePathForGender = lastImagePathsForGender[gender];
             if (lastImagePathForGender == imagePath) {
               imagePath = imagePaths.randomValueForGender(gender, _random);
-              if (imagePath == lastImagePathForGender) {
-                print("Image for gender. the same is generated.");
-              }
             }
             lastImagePathsForGender[gender] = imagePath;
 

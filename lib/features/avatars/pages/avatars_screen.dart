@@ -60,7 +60,20 @@ class AvatarsScreen extends GetView<AvatarsController> {
             ),
           ),
 
-          /// items
+          /// isWaitingToApplyNewQuery activity indicator
+          Obx(() {
+            final isPreparing = controller.state.isWaitingToApplyNewQuery.value;
+            return SliverToBoxAdapter(
+              child: isPreparing
+                  ? Padding(
+                      padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: loadingIndicatorTopPadding),
+                      child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
+                    )
+                  : const SizedBox(),
+            );
+          }),
+
+          /// items state
           Obx(() {
             final state = controller.state.itemsState.value;
 
@@ -73,7 +86,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
                     child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
                   ),
                 );
-                return Container(color: Colors.green, height: 100, width: 200);
+
               case AvatarsItemsEmptyState _:
                 return SliverFillRemaining(
                   hasScrollBody: false,
@@ -85,7 +98,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
                     ),
                   ),
                 );
-                return Container(color: Colors.green, height: 100, width: 200);
+
               case AvatarsItemsErrorState _:
                 return SliverToBoxAdapter(
                   child: Padding(
@@ -96,9 +109,8 @@ class AvatarsScreen extends GetView<AvatarsController> {
                     ),
                   ),
                 );
-              // return Container(color: Colors.green, height: 100, width: 200);
+
               case AvatarsItemsReadyState _:
-                // return SliverToBoxAdapter(child: Container(color: Colors.green, height: 100, width: 200));
                 return AvatarsSliverGrid(
                   items: state.items,
                   padding: EdgeInsets.only(
@@ -115,87 +127,6 @@ class AvatarsScreen extends GetView<AvatarsController> {
     );
   }
 
-  // return Scaffold(
-  //   appBar: AppBar(title: Text(S.of(context).avatarsScreenTitle)),
-  //   body: Column(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     children: [
-  //       /// query row (it always exists and always available for editing)
-  //       Padding(
-  //         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: sidePadding),
-  //         child: Obx(
-  //           () => AvatarsQueryBar(
-  //             querySelection: controller.state.querySelection.value,
-  //             onFiltersGendersSelection: () => _openFilterGendersBottomSheet(controller),
-  //             onFiltersAgesSelection: () => _openFilterAgesBottomSheet(controller),
-  //             onFiltersPosesSelection: () => _openFilterPosesBottomSheet(controller),
-  //             onFiltersReset: () => controller.resetFilters(),
-  //           ),
-  //         ),
-  //       ),
-  //
-  //       /// items
-  //       Expanded(
-  //         child: Stack(
-  //           children: [
-  //             /// state
-  //             Obx(() {
-  //               final state = controller.state.itemsState.value;
-  //               switch (state) {
-  //                 case AvatarsItemsInitialState _:
-  //                 case AvatarsItemsLoadingState _:
-  //                   return Padding(
-  //                     padding: EdgeInsets.only(
-  //                       left: sidePadding,
-  //                       right: sidePadding,
-  //                       top: loadingIndicatorTopPadding,
-  //                     ),
-  //                     child: const Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
-  //                   );
-  //                 case AvatarsItemsEmptyState _:
-  //                   return Padding(
-  //                     padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
-  //                     child: AvatarsEmptyState(onResetFilters: controller.resetFilters),
-  //                   );
-  //                 case AvatarsItemsErrorState _:
-  //                   return Padding(
-  //                     padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
-  //                     child: Align(
-  //                       alignment: Alignment.topCenter,
-  //                       child: Text(S.of(context).avatarsErrorStateFailureTemplate(state.message)),
-  //                     ),
-  //                   );
-  //                 case AvatarsItemsReadyState _:
-  //                   return AvatarsSliverGrid(
-  //                     items: state.items,
-  //                     padding: EdgeInsets.only(
-  //                       left: sidePadding,
-  //                       right: sidePadding,
-  //                       bottom: bottomPadding,
-  //                       top: itemsStateTopPadding,
-  //                     ),
-  //                   );
-  //               }
-  //             }),
-  //
-  //             /// activity indicator if preparing to fetch
-  //             Obx(
-  //               () => controller.state.isWaitingToApplyNewQuery.value
-  //                   ? Positioned.fill(
-  //                       child: Container(
-  //                         color: Colors.white.withAlpha(128),
-  //                         padding: EdgeInsets.only(top: loadingIndicatorTopPadding),
-  //                         child: Align(alignment: Alignment.topCenter, child: CupertinoActivityIndicator()),
-  //                       ),
-  //                     )
-  //                   : const SizedBox(),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ],
-  //   ),
-  // );
   //<editor-fold desc="Open bottom sheets (filters)">
   void _openFilterGendersBottomSheet(AvatarsController controller) {
     final genders = controller.state.querySelection.value.filters.genders;
