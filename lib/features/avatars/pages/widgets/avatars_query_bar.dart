@@ -39,12 +39,18 @@ class AvatarsQueryBar extends StatelessWidget {
       children: [
         /// reset filters
         if (doesAnyFilterExist)
-          _FilterChip(label: Icon(Icons.close_rounded, size: 16), count: 0, onTap: onFiltersReset),
+          _FilterChip(
+            label: Icon(Icons.close_rounded, size: 16),
+            count: 0,
+            isDropDownSupported: false,
+            onTap: onFiltersReset,
+          ),
 
         /// gender
         _FilterChip(
           label: Text(S.of(context).avatarsQueryGendersFilterTitle),
           count: gendersCount,
+          isDropDownSupported: true,
           onTap: onFiltersGendersSelection,
         ),
 
@@ -52,6 +58,7 @@ class AvatarsQueryBar extends StatelessWidget {
         _FilterChip(
           label: Text(S.of(context).avatarsQueryAgeCategoriesFilterTitle),
           count: agesCount,
+          isDropDownSupported: true,
           onTap: onFiltersAgesSelection,
         ),
 
@@ -59,6 +66,7 @@ class AvatarsQueryBar extends StatelessWidget {
         _FilterChip(
           label: Text(S.of(context).avatarsQueryPosesFilterTitle),
           count: posesCount,
+          isDropDownSupported: true,
           onTap: onFiltersPosesSelection,
         ),
       ],
@@ -69,9 +77,10 @@ class AvatarsQueryBar extends StatelessWidget {
 class _FilterChip extends StatelessWidget {
   final Widget label;
   final int count;
+  final bool isDropDownSupported;
   final VoidCallback onTap;
 
-  const _FilterChip({required this.label, required this.count, required this.onTap});
+  const _FilterChip({required this.label, required this.count, required this.isDropDownSupported, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -82,8 +91,7 @@ class _FilterChip extends StatelessWidget {
         children: [
           label,
           if (count > 0) ...[const SizedBox(width: 4), _FilterBadge(count.toString())],
-          const SizedBox(width: 8),
-          Icon(Icons.keyboard_arrow_down_outlined, size: 16),
+          if (isDropDownSupported) ...[const SizedBox(width: 8), Icon(Icons.keyboard_arrow_down_outlined, size: 16)],
         ],
       ),
       selected: false,

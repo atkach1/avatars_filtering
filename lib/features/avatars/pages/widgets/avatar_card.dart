@@ -39,7 +39,7 @@ class AvatarCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withAlpha(51)],
+                  colors: [Colors.transparent, Colors.black.withAlpha(204)],
                 ),
               ),
             ),

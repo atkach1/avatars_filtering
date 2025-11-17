@@ -22,7 +22,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
   @override
   Widget build(BuildContext context) {
     const sidePadding = 12.0;
-    const itemsStateTopPadding = 24.0;
+    const itemsStateTopPadding = 12.0;
     const loadingIndicatorTopPadding = itemsStateTopPadding * 2;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final screenTitle = S.of(context).avatarsScreenTitle;
@@ -78,9 +78,9 @@ class AvatarsScreen extends GetView<AvatarsController> {
                 return SliverFillRemaining(
                   hasScrollBody: false,
                   child: Padding(
-                    padding: EdgeInsets.only(left: sidePadding, right: sidePadding, top: itemsStateTopPadding),
+                    padding: EdgeInsets.only(left: sidePadding * 2, right: sidePadding * 2, top: itemsStateTopPadding),
                     child: Align(
-                      alignment: Alignment(0.0, -0.65),
+                      alignment: Alignment(0.0, -0.35),
                       child: AvatarsEmptyState(onResetFilters: controller.resetFilters),
                     ),
                   ),
