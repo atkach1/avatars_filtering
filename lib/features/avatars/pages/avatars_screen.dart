@@ -21,7 +21,7 @@ class AvatarsScreen extends GetView<AvatarsController> {
 
   @override
   Widget build(BuildContext context) {
-    const sidePadding = 12.0;
+    const sidePadding = 20.0;
     const itemsStateTopPadding = 12.0;
     const loadingIndicatorTopPadding = itemsStateTopPadding * 2;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
@@ -240,13 +240,30 @@ class AvatarsScreen extends GetView<AvatarsController> {
   }
 
   void _openFiltersBottomSheet(Widget widget) {
+    const transparentPadding = 16.0;
+    final context = Get.context!;
+    final bottomSheetTheme = Theme.of(context).bottomSheetTheme;
+    final barrierColor = bottomSheetTheme.modalBarrierColor;
+
     Get.bottomSheet(
       SafeArea(
-        child: ConstrainedBox(constraints: const BoxConstraints(maxHeight: 520), child: widget),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 520),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: transparentPadding),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(28)),
+                color: bottomSheetTheme.modalBackgroundColor,
+              ),
+              child: widget,
+            ),
+          ),
+        ),
       ),
       isScrollControlled: true,
-      backgroundColor: Theme.of(Get.context!).bottomSheetTheme.modalBackgroundColor,
-      barrierColor: Theme.of(Get.context!).bottomSheetTheme.modalBarrierColor,
+      backgroundColor: Colors.transparent,
+      barrierColor: barrierColor,
     );
   }
 

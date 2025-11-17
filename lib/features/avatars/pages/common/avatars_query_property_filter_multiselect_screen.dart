@@ -52,7 +52,7 @@ class _AvatarsQueryPropertyFilterMultiselectScreenState<PropertyValue>
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 24, horizontal: 20),
+      padding: EdgeInsets.symmetric(vertical: 32, horizontal: 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
